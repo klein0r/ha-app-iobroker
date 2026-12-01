@@ -1,5 +1,5 @@
 name: "ioBroker"
-version: 0.1.1
+version: 0.2.0
 stage: experimental
 slug: iobroker
 image: ghcr.io/klein0r/ha-app-iobroker-{arch}

@@ -1,3 +1,9 @@
+## 0.2.0
+
+- add option to keep nodejs update up to date within major version via apt
+
+**Full Changelog**: https://github.com/klein0r/ha-app-iobroker/compare/v0.1.1...v0.2.0
+
 ## 0.1.1
 
 - Based on new image version hassio-addons/debian-base:9.5.1 (Debian 13.7)
