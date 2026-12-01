@@ -1,3 +1,10 @@
+## 0.3.0
+
+- Based on new image version hassio-addons/debian-base:9.6.0 (Debian 13.8)
+- Fix: reinstall iob wrapper when exec bit is missing
+
+**Full Changelog**: https://github.com/klein0r/ha-app-iobroker/compare/v0.2.0...v0.3.0
+
 ## 0.2.0
 
 - add option to keep nodejs update up to date within major version via apt
