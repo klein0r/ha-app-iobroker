@@ -111,7 +111,11 @@ fi
 # "iobroker" CLI that uses sudo internally, which fails in containers.
 # The original is preserved as iobroker.bak the first time we swap.
 if [[ -f "${IOB_WRAPPER}" ]]; then
-    if [[ ! -f "${DATA_HOME}/iobroker" ]] || ! cmp -s "${IOB_WRAPPER}" "${DATA_HOME}/iobroker"; then
+    # Also check the exec bit: a HA backup restore can bring the file back
+    # with identical content but mode 0644, which makes "gosu ... iob" fail
+    # with 'exec: "iob": executable file not found in $PATH' (issue #13).
+    if [[ ! -f "${DATA_HOME}/iobroker" ]] || [[ ! -x "${DATA_HOME}/iobroker" ]] \
+        || ! cmp -s "${IOB_WRAPPER}" "${DATA_HOME}/iobroker"; then
         log "Installing gosu-aware iobroker CLI wrapper."
         if [[ -f "${DATA_HOME}/iobroker" && ! -f "${DATA_HOME}/iobroker.bak" ]]; then
             cp -a "${DATA_HOME}/iobroker" "${DATA_HOME}/iobroker.bak"
